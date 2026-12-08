@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stent</title>
+<meta name="description" content="Images, videos and verification records of a coronary stent deployment, modelled in Blender and restyled with ComfyUI.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: one reading column of notes, media breaking out to a wider grid; lab-notebook feel, steel and arterial red. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --fg: #17202a; --muted: #5b6875; --line: #d3dae1;
+  --steel: #2f5d7c; --blood: #a8323e; --ok: #1f7a4d;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #10161c; --panel: #18212a; --fg: #e4eaf0; --muted: #94a3b1; --line: #2c3945;
+    --steel: #8fbcd9; --blood: #e58089; --ok: #6ccf9c; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header { border-bottom: 1px solid var(--line); padding-block: 56px 36px; }
+h1 { font: 600 clamp(2.2rem, 6vw, 3.6rem)/1.05 var(--cond); margin: 0 0 14px; letter-spacing: -0.01em; }
+h1 em { font-style: normal; color: var(--blood); }
+h2 { font: 600 1.6rem/1.2 var(--cond); margin: 0 0 10px; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--sans); margin: 28px 0 8px; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 12px; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+a { color: var(--steel); }
+a:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+section { padding-block: 44px; border-bottom: 1px solid var(--line); }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 18px; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+figure { margin: 0; min-width: 0; }
+video, figure img { display: block; width: 100%; height: auto; background: #000; border-radius: 4px; }
+figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+figcaption a { font-family: var(--mono); font-size: 0.8rem; overflow-wrap: anywhere; }
+.tag { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ok); }
+.tag.warn { color: var(--blood); }
+.timeline { display: flex; flex-wrap: wrap; gap: 2px; margin: 18px 0 6px; font-size: 0.8rem; }
+.ph { flex-basis: 76px !important; background: var(--panel); border-top: 3px solid var(--steel); padding: 6px 6px 8px; min-width: 0; overflow: hidden; }
+.ph:nth-child(3) { border-top-color: var(--blood); }
+.ph b { display: block; font-weight: 600; white-space: nowrap; }
+.ph span { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; margin-top: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+td.id, td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.v { color: var(--ok); font-weight: 600; white-space: nowrap; }
+td.v.star { color: var(--blood); }
+.strip { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 12px; }
+.strip.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.strip a { display: block; text-decoration: none; min-width: 0; }
+.strip img { display: block; width: 100%; height: auto; border-radius: 3px; background: #000; }
+.strip span { font: 0.75rem var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+details { margin-top: 18px; }
+summary { cursor: pointer; font-weight: 500; color: var(--steel); }
+.files { font: 0.82rem/1.9 var(--mono); max-width: none; overflow-wrap: anywhere; }
+footer { padding-block: 32px 56px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Coronary <em>stent</em></h1>
+<p class="lede">Images, videos and verification records built around one idea: a seven-ring stent deployed across a side branch in a 3.3 mm coronary artery. The geometry is modelled in Blender, the photoreal versions are generated with ComfyUI, and the deployment is checked against ten physical rules by two AI judges.</p>
+<p>This is an illustration of an idealized model. It is not clinical material and makes no claim about any real device.</p>
+</div></header>
+
+<main>
+<section><div class="wrap">
+<h2>Deployment</h2>
+<p>A balloon catheter carries the crimped stent into place, inflates it against the wall, deflates and is withdrawn. Each ring is a wire of fixed length, so its crowns flatten from 0.60 to 0.50 mm as it opens and the stent shortens from 10.88 to 9.52 mm. The end rings pass half-open at frame 83, the middle ring at frame 98. Outer diameter goes from 1.11 to 3.30 mm.</p>
+<div class="timeline" aria-label="Timeline in frames at 24 frames per second"><div class="ph" style="flex:36"><b>Advance</b><span>0&ndash;36</span></div><div class="ph" style="flex:12"><b>Wait</b><span>36&ndash;48</span></div><div class="ph" style="flex:84"><b>Inflate</b><span>48&ndash;132</span></div><div class="ph" style="flex:24"><b>Hold</b><span>132&ndash;156</span></div><div class="ph" style="flex:24"><b>Deflate</b><span>156&ndash;180</span></div><div class="ph" style="flex:60"><b>Withdraw</b><span>180&ndash;240</span></div></div>
+<p class="tag" style="color:var(--muted)">frames at 24 fps, 10 s in total</p>
+<div class="grid two">
+<div><p class="tag">Verified physical model</p><figure><video controls preload="metadata" playsinline src="media/deploy_blender_reference.mp4"></video>
+<figcaption>Blender render of the model. Every frame is backed by logged measurements. No sound. <a href="media/deploy_blender_reference.mp4">deploy_blender_reference.mp4</a></figcaption></figure></div>
+<div><p class="tag warn">Illustration, partly confirmed</p><figure><video controls preload="metadata" playsinline src="media/deploy_comfy_v2_00001_.mp4"></video>
+<figcaption>ComfyUI restyle of the same animation, guided by a keyframe every 12 frames. The judges could only partly confirm it matches the model. Sound is generated and unreviewed. <a href="media/deploy_comfy_v2_00001_.mp4">deploy_comfy_v2_00001_.mp4</a></figcaption></figure></div>
+</div>
+<p style="margin-top:18px">Not modelled: elastic recoil, vessel stretch, plaque, balloon pleats. The 12% shortening follows from the idealized ring shape and is high for a real stent. The animation opens with the stent partly outside the picture.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Physical rules and verdicts</h2>
+<p>Two judges checked the model: Claude Haiku looked at contact sheets of the frames, and TypeSafe Jev judged each rule from measurements computed in code. Disagreements went back for another round. The first render failed R5a, because the balloon shoulders cut through the end struts by about 0.1 mm. That was fixed and the render repeated; the table shows the final round.</p>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>Statement</th><th>Verdict</th><th>Jev confidence</th></tr></thead>
+<tbody><tr><td class="id">R1</td><td>Order of events: advance, inflate, hold, deflate, withdraw.</td><td class="v ">pass</td><td class="num">95%</td></tr>
+<tr><td class="id">R2</td><td>The stent stays crimped until inflation, only ever widens, and stays open.</td><td class="v ">pass</td><td class="num">79%</td></tr>
+<tr><td class="id">R3</td><td>The two end rings open before the middle rings.</td><td class="v ">pass</td><td class="num">99%</td></tr>
+<tr><td class="id">R4</td><td>Crowns flatten and the stent shortens as it opens. The wire does not stretch.</td><td class="v ">pass</td><td class="num">97%</td></tr>
+<tr><td class="id">R5a</td><td>Under the stent, the balloon stays inside the struts.</td><td class="v ">pass</td><td class="num">85%</td></tr>
+<tr><td class="id">R5b</td><td>Nothing is larger than the lumen or pokes through the wall.</td><td class="v ">pass</td><td class="num">98%</td></tr>
+<tr><td class="id">R5c</td><td>The opened stent sits against the wall with no gap.</td><td class="v ">pass</td><td class="num">81%</td></tr>
+<tr><td class="id">R6</td><td>The deployed stent does not slide when the catheter is pulled out.</td><td class="v ">pass</td><td class="num">99%</td></tr>
+<tr><td class="id">R7</td><td>The catheter is withdrawn the way it came.</td><td class="v ">pass</td><td class="num">97%</td></tr>
+<tr><td class="id">R8</td><td>The deployed stent lies across the side-branch opening.</td><td class="v star">pass*</td><td class="num">54% fail</td></tr></tbody>
+</table></div>
+<p style="margin-top:12px">* Jev leaned 54% towards fail on R8. Haiku's second look and the measured geometry both show the branch opening lying fully inside the stent, so the rule is recorded as passed.</p>
+<h3>Contact sheets the judges saw</h3>
+<div class="strip wide"><a href="verification/round2/early_sheet.jpg"><img loading="lazy" src="verification/round2/early_sheet.jpg" alt="early_sheet"><span>early_sheet</span></a>
+<a href="verification/round2/styled_keys.jpg"><img loading="lazy" src="verification/round2/styled_keys.jpg" alt="styled_keys"><span>styled_keys</span></a>
+<a href="verification/round2/styled_keys_redo.jpg"><img loading="lazy" src="verification/round2/styled_keys_redo.jpg" alt="styled_keys_redo"><span>styled_keys_redo</span></a>
+<a href="verification/round2/wide_sheet_1.jpg"><img loading="lazy" src="verification/round2/wide_sheet_1.jpg" alt="wide_sheet_1"><span>wide_sheet_1</span></a>
+<a href="verification/round2/wide_sheet_2.jpg"><img loading="lazy" src="verification/round2/wide_sheet_2.jpg" alt="wide_sheet_2"><span>wide_sheet_2</span></a>
+<a href="verification/round2/wide_sheet_3.jpg"><img loading="lazy" src="verification/round2/wide_sheet_3.jpg" alt="wide_sheet_3"><span>wide_sheet_3</span></a>
+<a href="verification/round2/wide_sheet_4.jpg"><img loading="lazy" src="verification/round2/wide_sheet_4.jpg" alt="wide_sheet_4"><span>wide_sheet_4</span></a>
+<a href="verification/round2/zoom_sheet_1.jpg"><img loading="lazy" src="verification/round2/zoom_sheet_1.jpg" alt="zoom_sheet_1"><span>zoom_sheet_1</span></a>
+<a href="verification/round2/zoom_sheet_2.jpg"><img loading="lazy" src="verification/round2/zoom_sheet_2.jpg" alt="zoom_sheet_2"><span>zoom_sheet_2</span></a>
+<a href="verification/round2/zoom_sheet_3.jpg"><img loading="lazy" src="verification/round2/zoom_sheet_3.jpg" alt="zoom_sheet_3"><span>zoom_sheet_3</span></a></div>
+<details><summary>First render, before the balloon fix</summary><div class="strip wide"><a href="verification/round1/blender_sheet_1.jpg"><img loading="lazy" src="verification/round1/blender_sheet_1.jpg" alt="blender_sheet_1"><span>blender_sheet_1</span></a>
+<a href="verification/round1/blender_sheet_2.jpg"><img loading="lazy" src="verification/round1/blender_sheet_2.jpg" alt="blender_sheet_2"><span>blender_sheet_2</span></a>
+<a href="verification/round1/blender_sheet_3.jpg"><img loading="lazy" src="verification/round1/blender_sheet_3.jpg" alt="blender_sheet_3"><span>blender_sheet_3</span></a>
+<a href="verification/round1/blender_sheet_4.jpg"><img loading="lazy" src="verification/round1/blender_sheet_4.jpg" alt="blender_sheet_4"><span>blender_sheet_4</span></a>
+<a href="verification/round1/comfy_v1_sheet.jpg"><img loading="lazy" src="verification/round1/comfy_v1_sheet.jpg" alt="comfy_v1_sheet"><span>comfy_v1_sheet</span></a></div></details>
+<h3>ComfyUI version against the model</h3>
+<p>Haiku passed six of ten rules and could not tell on four. Jev compared frame pairs and scored &ldquo;same stent&rdquo; at 43&ndash;63%, where identical frames scored 86&ndash;92% and deliberately mismatched frames 26&ndash;39%.</p>
+<div class="strip wide"><a href="verification/comfy/comfy_sheet_1.jpg"><img loading="lazy" src="verification/comfy/comfy_sheet_1.jpg" alt="comfy_sheet_1"><span>comfy_sheet_1</span></a>
+<a href="verification/comfy/comfy_sheet_2.jpg"><img loading="lazy" src="verification/comfy/comfy_sheet_2.jpg" alt="comfy_sheet_2"><span>comfy_sheet_2</span></a>
+<a href="verification/comfy/comfy_sheet_3.jpg"><img loading="lazy" src="verification/comfy/comfy_sheet_3.jpg" alt="comfy_sheet_3"><span>comfy_sheet_3</span></a>
+<a href="verification/comfy/comfy_sheet_4.jpg"><img loading="lazy" src="verification/comfy/comfy_sheet_4.jpg" alt="comfy_sheet_4"><span>comfy_sheet_4</span></a>
+<a href="verification/comfy/compare.jpg"><img loading="lazy" src="verification/comfy/compare.jpg" alt="compare"><span>compare</span></a></div>
+<h3>Records</h3>
+<p class="files"><a href="verification/round2/haiku_round1.json">haiku_round1.json</a>, <a href="verification/round2/haiku_round2.json">haiku_round2.json</a>, <a href="verification/round2/jev_images.json">jev_images.json</a>, <a href="verification/round2/jev_round2.json">jev_round2.json</a>, <a href="verification/round2/jev_round3.json">jev_round3.json</a>, <a href="verification/round2/jev_round3_numbers.json">jev_round3_numbers.json</a>, <a href="verification/round2/jev_round3_text.json">jev_round3_text.json</a>, <a href="verification/round2/jev_round4.json">jev_round4.json</a>, <a href="verification/round2/jev_text.json">jev_text.json</a>, <a href="verification/round2/deploy_check.csv">deploy_check.csv</a>, <a href="verification/comfy/haiku_comfy.json">haiku_comfy.json</a>, <a href="verification/comfy/jev_compare.json">jev_compare.json</a>, <a href="verification/round1/deploy_check.csv">deploy_check.csv</a></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Stills</h2>
+<p>Photoreal images generated with Flux.2 klein from renders of the Blender scene, so the stent geometry comes from the model and the surface look from the image model.</p>
+<div class="grid">
+<figure><a href="media/open_artery_hero.png"><img loading="lazy" src="media/thumbs/open_artery_hero.jpg" alt="Opened artery with the stent across the side branch."></a>
+<figcaption>Opened artery with the stent across the side branch.</figcaption></figure>
+<figure><a href="media/stent_photoreal_00001_.png"><img loading="lazy" src="media/thumbs/stent_photoreal_00001_.jpg" alt="View along the lumen with the stent in place."></a>
+<figcaption>View along the lumen with the stent in place.</figcaption></figure>
+<figure><a href="media/bare_photoreal_00001_.png"><img loading="lazy" src="media/thumbs/bare_photoreal_00001_.jpg" alt="The same view of the bare artery, before stenting."></a>
+<figcaption>The same view of the bare artery, before stenting.</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Fly-throughs</h2>
+<p>Videos generated with LTX 2.5. The two short clips animate the stills above. The long one follows the camera path of the Blender scene, pinned to nine restyled keyframes.</p>
+<div class="grid">
+<figure><video controls preload="metadata" playsinline src="media/stent_fly_00001_.mp4"></video>
+<figcaption>Stented artery, 8 s. <a href="media/stent_fly_00001_.mp4">stent_fly_00001_.mp4</a></figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="media/bare_fly_00001_.mp4"></video>
+<figcaption>Bare artery, 8 s. <a href="media/bare_fly_00001_.mp4">bare_fly_00001_.mp4</a></figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="media/main_fly_00001_.mp4"></video>
+<figcaption>Main artery on the real camera path, 12 s. Keyframes are 40 frames apart, so the picture cross-dissolves between them in places. <a href="media/main_fly_00001_.mp4">main_fly_00001_.mp4</a></figcaption></figure>
+</div>
+<h3>Keyframes of the long fly-through</h3>
+<div class="strip"><a href="media/keyframes/key_001_00001_.png"><img loading="lazy" src="media/thumbs/key_001_00001_.jpg" alt="Fly-through frame 1"><span>1</span></a>
+<a href="media/keyframes/key_041_00001_.png"><img loading="lazy" src="media/thumbs/key_041_00001_.jpg" alt="Fly-through frame 41"><span>41</span></a>
+<a href="media/keyframes/key_081_00001_.png"><img loading="lazy" src="media/thumbs/key_081_00001_.jpg" alt="Fly-through frame 81"><span>81</span></a>
+<a href="media/keyframes/key_121_00001_.png"><img loading="lazy" src="media/thumbs/key_121_00001_.jpg" alt="Fly-through frame 121"><span>121</span></a>
+<a href="media/keyframes/key_161_00001_.png"><img loading="lazy" src="media/thumbs/key_161_00001_.jpg" alt="Fly-through frame 161"><span>161</span></a>
+<a href="media/keyframes/key_201_00001_.png"><img loading="lazy" src="media/thumbs/key_201_00001_.jpg" alt="Fly-through frame 201"><span>201</span></a>
+<a href="media/keyframes/key_241_00001_.png"><img loading="lazy" src="media/thumbs/key_241_00001_.jpg" alt="Fly-through frame 241"><span>241</span></a>
+<a href="media/keyframes/key_281_00001_.png"><img loading="lazy" src="media/thumbs/key_281_00001_.jpg" alt="Fly-through frame 281"><span>281</span></a>
+<a href="media/keyframes/key_289_00001_.png"><img loading="lazy" src="media/thumbs/key_289_00001_.jpg" alt="Fly-through frame 289"><span>289</span></a></div>
+<div class="grid" style="max-width:420px"><figure><a href="media/ghosting_example_frame230.png"><img loading="lazy" src="media/thumbs/ghosting_example_frame230.jpg" alt="Frame 230 of the long fly-through, showing the cross-dissolve."></a>
+<figcaption>Frame 230 of the long fly-through, showing the cross-dissolve.</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Deployment keyframes</h2>
+<p>The 21 restyled frames that guide the ComfyUI deployment video, labelled by frame number.</p>
+<div class="strip"><a href="media/deploy_keyframes_v2/d2key_0000_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0000_00001_.jpg" alt="Deployment frame 0"><span>0</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0012_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0012_00001_.jpg" alt="Deployment frame 12"><span>12</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0024_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0024_00001_.jpg" alt="Deployment frame 24"><span>24</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0036_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0036_00001_.jpg" alt="Deployment frame 36"><span>36</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0048_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0048_00001_.jpg" alt="Deployment frame 48"><span>48</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0060_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0060_00001_.jpg" alt="Deployment frame 60"><span>60</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0072_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0072_00001_.jpg" alt="Deployment frame 72"><span>72</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0084_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0084_00001_.jpg" alt="Deployment frame 84"><span>84</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0096_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0096_00001_.jpg" alt="Deployment frame 96"><span>96</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0108_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0108_00001_.jpg" alt="Deployment frame 108"><span>108</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0120_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0120_00001_.jpg" alt="Deployment frame 120"><span>120</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0132_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0132_00001_.jpg" alt="Deployment frame 132"><span>132</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0144_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0144_00001_.jpg" alt="Deployment frame 144"><span>144</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0156_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0156_00001_.jpg" alt="Deployment frame 156"><span>156</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0168_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0168_00001_.jpg" alt="Deployment frame 168"><span>168</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0180_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0180_00001_.jpg" alt="Deployment frame 180"><span>180</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0192_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0192_00001_.jpg" alt="Deployment frame 192"><span>192</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0204_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0204_00001_.jpg" alt="Deployment frame 204"><span>204</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0216_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0216_00001_.jpg" alt="Deployment frame 216"><span>216</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0228_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0228_00001_.jpg" alt="Deployment frame 228"><span>228</span></a>
+<a href="media/deploy_keyframes_v2/d2key_0240_00001_.png"><img loading="lazy" src="media/thumbs/d2key_0240_00001_.jpg" alt="Deployment frame 240"><span>240</span></a></div>
+<details><summary>Superseded first pass</summary>
+<p style="margin-top:12px">Made before the balloon fix. The video's last frame is wrong: the balloon reappears inside the stent.</p>
+<div class="grid" style="max-width:520px"><figure><video controls preload="metadata" playsinline src="media/deploy_comfy_00001_.mp4"></video>
+<figcaption>First-pass ComfyUI deployment. <a href="media/deploy_comfy_00001_.mp4">deploy_comfy_00001_.mp4</a></figcaption></figure></div>
+<div class="strip"><a href="media/deploy_keyframes/dkey_0000_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0000_00001_.jpg" alt="First-pass deployment frame 0"><span>0</span></a>
+<a href="media/deploy_keyframes/dkey_0012_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0012_00001_.jpg" alt="First-pass deployment frame 12"><span>12</span></a>
+<a href="media/deploy_keyframes/dkey_0024_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0024_00001_.jpg" alt="First-pass deployment frame 24"><span>24</span></a>
+<a href="media/deploy_keyframes/dkey_0036_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0036_00001_.jpg" alt="First-pass deployment frame 36"><span>36</span></a>
+<a href="media/deploy_keyframes/dkey_0048_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0048_00001_.jpg" alt="First-pass deployment frame 48"><span>48</span></a>
+<a href="media/deploy_keyframes/dkey_0060_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0060_00001_.jpg" alt="First-pass deployment frame 60"><span>60</span></a>
+<a href="media/deploy_keyframes/dkey_0072_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0072_00001_.jpg" alt="First-pass deployment frame 72"><span>72</span></a>
+<a href="media/deploy_keyframes/dkey_0084_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0084_00001_.jpg" alt="First-pass deployment frame 84"><span>84</span></a>
+<a href="media/deploy_keyframes/dkey_0096_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0096_00001_.jpg" alt="First-pass deployment frame 96"><span>96</span></a>
+<a href="media/deploy_keyframes/dkey_0108_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0108_00001_.jpg" alt="First-pass deployment frame 108"><span>108</span></a>
+<a href="media/deploy_keyframes/dkey_0120_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0120_00001_.jpg" alt="First-pass deployment frame 120"><span>120</span></a>
+<a href="media/deploy_keyframes/dkey_0132_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0132_00001_.jpg" alt="First-pass deployment frame 132"><span>132</span></a>
+<a href="media/deploy_keyframes/dkey_0144_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0144_00001_.jpg" alt="First-pass deployment frame 144"><span>144</span></a>
+<a href="media/deploy_keyframes/dkey_0156_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0156_00001_.jpg" alt="First-pass deployment frame 156"><span>156</span></a>
+<a href="media/deploy_keyframes/dkey_0168_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0168_00001_.jpg" alt="First-pass deployment frame 168"><span>168</span></a>
+<a href="media/deploy_keyframes/dkey_0180_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0180_00001_.jpg" alt="First-pass deployment frame 180"><span>180</span></a>
+<a href="media/deploy_keyframes/dkey_0192_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0192_00001_.jpg" alt="First-pass deployment frame 192"><span>192</span></a>
+<a href="media/deploy_keyframes/dkey_0204_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0204_00001_.jpg" alt="First-pass deployment frame 204"><span>204</span></a>
+<a href="media/deploy_keyframes/dkey_0216_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0216_00001_.jpg" alt="First-pass deployment frame 216"><span>216</span></a>
+<a href="media/deploy_keyframes/dkey_0228_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0228_00001_.jpg" alt="First-pass deployment frame 228"><span>228</span></a>
+<a href="media/deploy_keyframes/dkey_0240_00001_.png"><img loading="lazy" src="media/thumbs/dkey_0240_00001_.jpg" alt="First-pass deployment frame 240"><span>240</span></a></div>
+<div class="grid">
+<figure><a href="media/deploytest_0048_00001_.png"><img loading="lazy" src="media/thumbs/deploytest_0048_00001_.jpg" alt="Restyle test, frame 48."></a>
+<figcaption>Restyle test, frame 48.</figcaption></figure>
+<figure><a href="media/deploytest_0095_00001_.png"><img loading="lazy" src="media/thumbs/deploytest_0095_00001_.jpg" alt="Restyle test, frame 95."></a>
+<figcaption>Restyle test, frame 95.</figcaption></figure>
+<figure><a href="media/deploytest_0215_00001_.png"><img loading="lazy" src="media/thumbs/deploytest_0215_00001_.jpg" alt="Restyle test, frame 215."></a>
+<figcaption>Restyle test, frame 215.</figcaption></figure>
+</div>
+</details>
+</div></section>
+
+<section><div class="wrap">
+<h2>Scripts</h2>
+<p><a href="scripts/deploy.py">deploy.py</a> builds and renders the deployment in Blender and logs the measurements. <a href="scripts/jev_verify.py">jev_verify.py</a> and <a href="scripts/jev_compare.py">jev_compare.py</a> run the Jev checks against <a href="scripts/rules.json">rules.json</a>. <a href="scripts/edit.py">edit.py</a>, <a href="scripts/animate.py">animate.py</a> and <a href="scripts/flythrough.py">flythrough.py</a> queue the ComfyUI jobs.</p>
+<p>The source Blender scene and simulation dataset the model starts from are not part of this repository.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Generated with Blender 5.3, ComfyUI (Flux.2 klein, LTX 2.5), Claude and TypeSafe Jev. Click any image for the full-size file.</div></footer>
+</body>
+</html>

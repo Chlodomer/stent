@@ -1,0 +1,98 @@
+{
+ "18": {
+  "same_stent": 0.44,
+  "same_balloon": 0.5,
+  "same_catheter": 0.6,
+  "nothing_added": 0.28
+ },
+ "30": {
+  "same_stent": 0.49,
+  "same_balloon": 0.64,
+  "same_catheter": 0.65,
+  "nothing_added": 0.1
+ },
+ "54": {
+  "same_stent": 0.63,
+  "same_balloon": 0.67,
+  "same_catheter": 0.65,
+  "nothing_added": 0.27
+ },
+ "66": {
+  "same_stent": 0.6,
+  "same_balloon": 0.68,
+  "same_catheter": 0.65,
+  "nothing_added": 0.21
+ },
+ "78": {
+  "same_stent": 0.63,
+  "same_balloon": 0.69,
+  "same_catheter": 0.72,
+  "nothing_added": 0.31
+ },
+ "90": {
+  "same_stent": 0.57,
+  "same_balloon": 0.68,
+  "same_catheter": 0.66,
+  "nothing_added": 0.31
+ },
+ "102": {
+  "same_stent": 0.55,
+  "same_balloon": 0.67,
+  "same_catheter": 0.67,
+  "nothing_added": 0.23
+ },
+ "114": {
+  "same_stent": 0.5,
+  "same_balloon": 0.63,
+  "same_catheter": 0.68,
+  "nothing_added": 0.18
+ },
+ "126": {
+  "same_stent": 0.5,
+  "same_balloon": 0.61,
+  "same_catheter": 0.59,
+  "nothing_added": 0.26
+ },
+ "150": {
+  "same_stent": 0.54,
+  "same_balloon": 0.68,
+  "same_catheter": 0.67,
+  "nothing_added": 0.31
+ },
+ "174": {
+  "same_stent": 0.57,
+  "same_balloon": 0.69,
+  "same_catheter": 0.69,
+  "nothing_added": 0.36
+ },
+ "186": {
+  "same_stent": 0.56,
+  "same_balloon": 0.67,
+  "same_catheter": 0.7,
+  "nothing_added": 0.27
+ },
+ "198": {
+  "same_stent": 0.43,
+  "same_balloon": 0.55,
+  "same_catheter": 0.61,
+  "nothing_added": 0.25
+ },
+ "210": {
+  "same_stent": 0.62,
+  "same_balloon": 0.5,
+  "same_catheter": 0.66,
+  "nothing_added": 0.41
+ },
+ "234": {
+  "same_stent": 0.54,
+  "same_balloon": 0.66,
+  "same_catheter": 0.53,
+  "nothing_added": 0.6
+ },
+ "240": {
+  "same_stent": 0.62,
+  "same_balloon": 0.67,
+  "same_catheter": 0.59,
+  "nothing_added": 0.6
+ }
+}

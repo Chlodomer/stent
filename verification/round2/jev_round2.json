@@ -1,0 +1,96 @@
+{
+ "model": "jev-1.14.0",
+ "input_tokens": 28759,
+ "verdicts": {
+  "R1": {
+   "verdict": "pass",
+   "confidence": 0.86,
+   "probabilities": {
+    "pass": 0.91,
+    "fail": 0.08,
+    "cannot_tell": 0.01
+   }
+  },
+  "R2": {
+   "verdict": "pass",
+   "confidence": 0.76,
+   "probabilities": {
+    "pass": 0.84,
+    "fail": 0.15,
+    "cannot_tell": 0.01
+   }
+  },
+  "R3": {
+   "verdict": "pass",
+   "confidence": 0.91,
+   "probabilities": {
+    "pass": 0.94,
+    "fail": 0.06,
+    "cannot_tell": 0.0
+   }
+  },
+  "R4": {
+   "verdict": "pass",
+   "confidence": 0.82,
+   "probabilities": {
+    "pass": 0.88,
+    "fail": 0.11,
+    "cannot_tell": 0.01
+   }
+  },
+  "R5a": {
+   "verdict": "fail",
+   "confidence": 0.25,
+   "probabilities": {
+    "pass": 0.46,
+    "fail": 0.5,
+    "cannot_tell": 0.04
+   }
+  },
+  "R5b": {
+   "verdict": "fail",
+   "confidence": 0.38,
+   "probabilities": {
+    "pass": 0.39,
+    "fail": 0.59,
+    "cannot_tell": 0.02
+   }
+  },
+  "R5c": {
+   "verdict": "fail",
+   "confidence": 0.33,
+   "probabilities": {
+    "pass": 0.42,
+    "fail": 0.55,
+    "cannot_tell": 0.03
+   }
+  },
+  "R6": {
+   "verdict": "pass",
+   "confidence": 0.88,
+   "probabilities": {
+    "pass": 0.92,
+    "fail": 0.06,
+    "cannot_tell": 0.02
+   }
+  },
+  "R7": {
+   "verdict": "pass",
+   "confidence": 0.83,
+   "probabilities": {
+    "pass": 0.89,
+    "fail": 0.08,
+    "cannot_tell": 0.03
+   }
+  },
+  "R8": {
+   "verdict": "pass",
+   "confidence": 0.25,
+   "probabilities": {
+    "pass": 0.5,
+    "fail": 0.42,
+    "cannot_tell": 0.08
+   }
+  }
+ }
+}

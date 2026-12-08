@@ -1,0 +1,168 @@
+{
+ "model": "jev-1.14.0",
+ "input_tokens": 4018,
+ "measurements": {
+  "frames": 241,
+  "frame_catheter_stops_advancing": 36,
+  "frame_stent_starts_to_open": 49,
+  "frame_stent_fully_open": 132,
+  "frame_balloon_starts_to_deflate": 157,
+  "frame_balloon_fully_deflated": 180,
+  "frame_catheter_starts_to_withdraw": 181,
+  "catheter_x_at_last_frame_mm": -22.0,
+  "ring_outer_diameter_before_opening_mm": [
+   1.11,
+   1.11,
+   1.11,
+   1.11,
+   1.11,
+   1.11,
+   1.11
+  ],
+  "ring_outer_diameter_at_last_frame_mm": [
+   3.3,
+   3.3,
+   3.3,
+   3.3,
+   3.3,
+   3.3,
+   3.3
+  ],
+  "any_ring_diameter_ever_decreases": false,
+  "frame_each_ring_passes_half_open_ring0_to_ring6": [
+   83,
+   88,
+   93,
+   98,
+   93,
+   88,
+   83
+  ],
+  "frame_each_ring_reaches_full_diameter_ring0_to_ring6": [
+   104,
+   110,
+   116,
+   128,
+   116,
+   110,
+   104
+  ],
+  "crown_amplitude_crimped_mm": 0.5968,
+  "crown_amplitude_open_mm": 0.5,
+  "stent_length_crimped_mm": 10.8754,
+  "stent_length_open_mm": 9.52,
+  "wire_length_ratio_min_max_over_all_rings_and_frames": [
+   1.0,
+   1.0
+  ],
+  "largest_value_of_balloon_radius_minus_strut_inner_radius_under_the_stent_mm": -0.005,
+  "largest_balloon_radius_anywhere_mm": 1.62,
+  "largest_stent_outer_radius_mm": 1.65,
+  "vessel_lumen_radius_mm": 1.65,
+  "gap_between_stent_and_wall_at_last_frame_mm": 0.0,
+  "stent_centre_x_range_after_fully_open_mm": [
+   -0.0,
+   -0.0
+  ],
+  "stent_x_span_at_last_frame_mm": [
+   -4.76,
+   4.76
+  ],
+  "side_branch_opening_x_span_mm": [
+   -2.5,
+   2.5
+  ]
+ },
+ "verdicts": {
+  "R1": {
+   "verdict": "pass",
+   "confidence": 0.88,
+   "probabilities": {
+    "pass": 0.92,
+    "fail": 0.07,
+    "cannot_tell": 0.01
+   }
+  },
+  "R2": {
+   "verdict": "pass",
+   "confidence": 0.3,
+   "probabilities": {
+    "pass": 0.53,
+    "fail": 0.43,
+    "cannot_tell": 0.04
+   }
+  },
+  "R3": {
+   "verdict": "pass",
+   "confidence": 0.98,
+   "probabilities": {
+    "pass": 0.99,
+    "fail": 0.01,
+    "cannot_tell": 0.0
+   }
+  },
+  "R4": {
+   "verdict": "pass",
+   "confidence": 0.92,
+   "probabilities": {
+    "pass": 0.95,
+    "fail": 0.04,
+    "cannot_tell": 0.01
+   }
+  },
+  "R5a": {
+   "verdict": "pass",
+   "confidence": 0.55,
+   "probabilities": {
+    "pass": 0.7,
+    "fail": 0.26,
+    "cannot_tell": 0.04
+   }
+  },
+  "R5b": {
+   "verdict": "pass",
+   "confidence": 0.49,
+   "probabilities": {
+    "pass": 0.66,
+    "fail": 0.3,
+    "cannot_tell": 0.04
+   }
+  },
+  "R5c": {
+   "verdict": "pass",
+   "confidence": 0.6,
+   "probabilities": {
+    "pass": 0.73,
+    "fail": 0.23,
+    "cannot_tell": 0.04
+   }
+  },
+  "R6": {
+   "verdict": "pass",
+   "confidence": 0.97,
+   "probabilities": {
+    "pass": 0.98,
+    "fail": 0.01,
+    "cannot_tell": 0.01
+   }
+  },
+  "R7": {
+   "verdict": "pass",
+   "confidence": 0.94,
+   "probabilities": {
+    "pass": 0.96,
+    "fail": 0.03,
+    "cannot_tell": 0.01
+   }
+  },
+  "R8": {
+   "verdict": "pass",
+   "confidence": 0.25,
+   "probabilities": {
+    "pass": 0.5,
+    "fail": 0.48,
+    "cannot_tell": 0.02
+   }
+  }
+ }
+}

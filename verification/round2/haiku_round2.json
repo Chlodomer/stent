@@ -1,0 +1,28 @@
+{
+  "R2": {
+    "observation": "At frames 0, 6 and 12 the stent is fully in view: its leftmost crowns sit at about x=35 of the 640 px panel and well inside the top and left edges. Only the dark-blue catheter shaft runs off the edge, so this is not edge clipping. The stent's image length still grows before inflation (measured inflation start is frame 49): about 54-121 px at frame 0, 52-208 px at frame 12 and 66-291 px at frame 18. The proximal balloon cone stays near x=35-66 while the distal stent end and balloon tip move right, so the assembly elongates in the image instead of translating. An orthographic camera and a fixed 10.88 mm stent should not do that, so the images contradict the 'unchanged until inflation' part of the claim. The later open state (frames 216-240) is consistent with the rest of the claim.",
+    "verdict": "fail",
+    "agrees_with_measurements": false
+  },
+  "R4": {
+    "observation": "In the fixed zoom crop, frame 54 has the proximal end near x=35-40 and the distal end near x=600-615. Frame 132 has them near x=40-70 and x=550-565, so both ends move inward. The crowns change from sharp narrow V/Z shapes at frames 54-66 to wider, rounder crowns at frame 132. Using the end-to-end vector through the stent, the open stent is about 0.85 of the crimped length (roughly 500 px vs 585 px), in line with the measured 10.88 to 9.52 mm (0.875). The balloon shoulders hide the ends, so the precision is about +/-10%. The stent centre also appears to shift about 30 px up-left between these frames, which the balloon occlusion may explain.",
+    "verdict": "pass",
+    "agrees_with_measurements": true
+  },
+  "R5a": {
+    "observation": "In the close-ups from frame 72 to 120 the balloon sits inside the stent. Struts are visible over the translucent balloon surface at frames 84, 96-102 and 120, and no balloon material pushes out between struts. The balloon shoulders extend past the stent ends at frames 72, 96 and 120, which the claim allows. The measured margin of -0.005 mm is far below image resolution, so this is an absence of visible penetration, not proof of none.",
+    "verdict": "pass",
+    "agrees_with_measurements": true
+  },
+  "R5c": {
+    "observation": "At frames 216 and 240 the open struts seat on the cut vessel. The upper struts reach the upper rim near the side-branch junction, and the lower struts rest on the lower lumen wall with the vessel surface visible behind them. No band of lumen is visible between strut and wall. A single side view cannot show radial contact directly, so this rests on visual seating at the rim and floor; confidence is moderate. The measured gap at the last frame is 0.0 mm (stent outer radius 1.65 mm equals lumen radius), which agrees.",
+    "verdict": "pass",
+    "agrees_with_measurements": true
+  },
+  "R8": {
+    "observation": "In wide_sheet_4 frame 216 the side-branch mouth runs along the main vessel's upper rim from about x=307 to x=391 in the 640 px panel. The stent spans about x=168 to x=459, with its right-end struts at roughly x=423-459. The mouth therefore lies inside the stent, with about 140 px of stent beyond its left corner and about 40-70 px beyond its right corner. Struts cross the mouth itself in the zoom at frames 216-240, and no part of the opening lies outside a stent end. This agrees with the measured mouth span (-2.5 to +2.5 mm) inside the stent span (-4.76 to +4.76 mm), and it does not support JEV's 54% fail lean.",
+    "verdict": "pass",
+    "agrees_with_measurements": true
+  },
+  "other": "1) JEV's R2 pass and R4 pass rest on ring diameters and end measurements; neither measures image-space stent length before inflation, so the R2 disagreement is about the length part of the claim only. 2) Round-1 R2 said cannot_tell; the images show the length change is real in the picture (not clipping, not perspective, since the camera is orthographic), and the proximal balloon cone and dark-blue shaft do not visibly advance over frames 0-18. This looks like the balloon and stent elongating during arrival, so the animation's stent length per frame is worth checking directly, since the log reports only one crimped length. 3) Pixel positions are read from 640 px panels by eye with gridlines, so they carry about +/-10 px error. 4) Gridded crops used for this check are in a scratch directory"
+}

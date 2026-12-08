@@ -1,0 +1,12 @@
+{
+  "R1": "Order of events: the catheter is advanced into position, then the balloon inflates, then holds, then deflates, then the catheter is withdrawn. Nothing happens out of order.",
+  "R2": "The stent is small (crimped) and unchanged until inflation starts; its diameter only ever increases; after the balloon deflates and leaves, the stent stays fully open.",
+  "R3": "During inflation the two end rings of the stent open before the middle rings.",
+  "R4": "As the stent opens, its zig-zag crowns get flatter and the whole stent gets slightly shorter, not longer. The wire itself does not stretch.",
+  "R5a": "Along the length covered by the stent, the balloon surface always stays inside the struts and never cuts through them. (The balloon's two ends, which stick out beyond the stent, are allowed to swell wider than the stent.)",
+  "R5b": "Neither the stent nor the balloon is ever larger than the vessel lumen or pokes through the vessel wall.",
+  "R5c": "At the end the opened stent sits against the vessel wall, with no gap left between its outer surface and the wall.",
+  "R6": "Once deployed, the stent does not slide along the vessel when the catheter is pulled out. The guidewire stays in place to the end.",
+  "R7": "The catheter is withdrawn back the way it came, not forward through the stent.",
+  "R8": "The deployed stent lies across the side-branch opening."
+}

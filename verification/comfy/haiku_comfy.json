@@ -1,0 +1,53 @@
+{
+  "R1": {
+    "observation": "Catheter and balloon advance from upper left (frames 6-30), the balloon sits under the stent with shoulders visible (42-66), the balloon expands and the stent opens (78-138), the balloon is translucent and shrinks while the stent stays open (150-198), the catheter shaft and balloon exit toward upper left (198-228), and only the guidewire with a blue tip at upper left remains (228-240). No event is visibly out of order.",
+    "verdict": "pass",
+    "frames": [6, 18, 30, 42, 54, 66, 78, 90, 102, 114, 126, 138, 150, 162, 174, 186, 198, 210, 222, 228, 234, 240]
+  },
+  "R2": {
+    "observation": "Frames 6-66 show the stent as a closed zig-zag crimped on the balloon. Opening starts around frames 66-78 and the struts are clearly wider apart by 90-102. By 126-150 the stent is fully open and it stays open through 240 (frames 174-240 show the expanded lattice). Diameter only increases during inflation; no re-crimp is visible.",
+    "verdict": "pass",
+    "frames": [6, 18, 30, 42, 54, 66, 78, 90, 102, 126, 150, 174, 210, 240]
+  },
+  "R3": {
+    "observation": "Frames 78-102 show the stent opening while the balloon is still inflating. The end-ring positions in these frames are too small and too overlapped to tell whether the end rings open before the middle struts. The Blender reference wide sheets do not resolve this either.",
+    "verdict": "cannot_tell",
+    "frames": [78, 90, 102, 114]
+  },
+  "R4": {
+    "observation": "Stent length during opening (frames 66-138) cannot be measured reliably from the perspective view; the stent's ends stay roughly in the same screen region before and after opening. No clear lengthening is visible, but a shortening of a few percent cannot be confirmed.",
+    "verdict": "cannot_tell",
+    "frames": [66, 78, 90, 102, 114, 126, 138]
+  },
+  "R5": {
+    "observation": "During inflation (frames 90-150) the balloon lies inside the stent and inside the vessel lumen. The balloon's distal and proximal shoulders extend slightly past the stent ends, as in the Blender reference (blender 90-126). No balloon or stent part visibly crosses the vessel wall. After deflation (174-240) the stent sits against the vessel wall with no visible balloon outside it.",
+    "verdict": "pass",
+    "frames": [90, 102, 126, 138, 150, 174, 198, 240]
+  },
+  "R6": {
+    "observation": "The stent's screen position in frames 174, 198, 210, 222, 234 and 240 looks the same relative to the vessel branch point. The guidewire is visible from frame 6 through 240 and continues to the lower right in the final frames.",
+    "verdict": "pass",
+    "frames": [174, 198, 210, 222, 234, 240]
+  },
+  "R7": {
+    "observation": "Frame 198 shows the balloon catheter shaft at upper left with the balloon partly inside the stent. Frame 216/222 shows the shaft at the upper-left edge. Frame 228 shows only a short blue tip at the upper-left edge and frame 234-240 show the guidewire alone, consistent with the catheter leaving toward upper left.",
+    "verdict": "pass",
+    "frames": [198, 210, 222, 228, 234, 240]
+  },
+  "R8": {
+    "observation": "The stent spans the side-branch junction from frame 90 onward. At frames 102-240 the stent struts cross the side-branch opening at the junction, matching the Blender reference position (blender 90-234 wide sheets).",
+    "verdict": "pass",
+    "frames": [90, 102, 126, 150, 174, 210, 240]
+  },
+  "R9": {
+    "observation": "Object states and rough positions match the Blender frames: crimped stent to frame 66, expanding stent 78-138, shrinking balloon 150-198, guidewire only at 234-240. Differences seen: the ComfyUI background is near-black where Blender uses slate grey; the vessel colour is more saturated red with a different surface texture; the balloon is a saturated blue-white rather than the Blender pale translucent grey-blue; the stent struts are higher contrast. At frame 30 the ComfyUI video shows a blue shaft and two bulbs, and the Blender frame 30 shows a balloon with a similar profile at a slightly different position. Stent and balloon sizes and positions cannot be measured precisely at the compare.jpg thumbnail scale.",
+    "verdict": "cannot_tell",
+    "frames": [30, 66, 90, 102, 126, 174, 198, 234]
+  },
+  "R10": {
+    "observation": "No text, bands, bubbles, or second balloon are visible. Frames 210-240 show the stent struts with overlapping outlines in the distal section that could be perspective overlap or ghosting; the Blender reference frames 234-240 show similar overlap, so this cannot be attributed to an artifact. No object appears and vanishes between sampled frames.",
+    "verdict": "cannot_tell",
+    "frames": [210, 222, 234, 240]
+  },
+  "other": "The ComfyUI video reproduces the Blender event sequence and state changes in the sampled frames: crimped stent, inflation, hold, deflation, catheter withdrawal and guidewire-only ending all appear in order. The main differences are stylistic (dark background, saturated balloon colour, higher-contrast vessel and struts), not geometric. Frame-level geometry checks (R3, R4, R9) are limited by the small compare thumbnails and perspective, so those verdicts are cannot_tell rather than pass."
+}
